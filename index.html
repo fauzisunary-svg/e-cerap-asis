@@ -528,21 +528,22 @@
                         <select id="jadual-mp" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl"></select>
                     </div>
                     <div>
-                        <label class="block font-semibold text-slate-700 mb-1">Tingkatan / Kelas ASiS</label>
-                        <select id="jadual-kelas" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl">
-                            <option value="1 Ibnu Sina">1 Ibnu Sina</option>
-                            <option value="1 Al-Khawarizmi">1 Al-Khawarizmi</option>
-                            <option value="2 Al-Farabi">2 Al-Farabi</option>
-                            <option value="2 Al-Biruni">2 Al-Biruni</option>
-                            <option value="3 Ibnu Khaldun">3 Ibnu Khaldun</option>
-                            <option value="3 Al-Razi">3 Al-Razi</option>
-                            <option value="4 Ibnu Sina">4 Ibnu Sina</option>
-                            <option value="4 Al-Khawarizmi">4 Al-Khawarizmi</option>
-                            <option value="4 Al-Farabi">4 Al-Farabi</option>
-                            <option value="5 Ibnu Sina">5 Ibnu Sina</option>
-                            <option value="5 Al-Khawarizmi">5 Al-Khawarizmi</option>
-                            <option value="5 Al-Biruni">5 Al-Biruni</option>
-                        </select>
+                        <label class="block font-semibold text-slate-700 mb-1">Tingkatan / Kelas <span class="text-red-500">*</span></label>
+                        <input type="text" id="jadual-kelas" list="senarai-cadangan-kelas" required placeholder="Taip nama kelas (cth: 5 Ibnu Sina)" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        <datalist id="senarai-cadangan-kelas">
+                            <option value="1 Ibnu Sina">
+                            <option value="1 Al-Khawarizmi">
+                            <option value="2 Al-Farabi">
+                            <option value="2 Al-Biruni">
+                            <option value="3 Ibnu Khaldun">
+                            <option value="3 Al-Razi">
+                            <option value="4 Ibnu Sina">
+                            <option value="4 Al-Khawarizmi">
+                            <option value="4 Al-Farabi">
+                            <option value="5 Ibnu Sina">
+                            <option value="5 Al-Khawarizmi">
+                            <option value="5 Al-Biruni">
+                        </datalist>
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-3">
@@ -2158,6 +2159,10 @@ function autoFillGuruSubject() {
     if (t && t.mp) {
         populateSubjectSelect("jadual-mp", normalizeSubjectName(t.mp), false);
     }
+    const kelasInput = document.getElementById("jadual-kelas");
+    if (kelasInput && t && t.kelas && !document.getElementById("jadual-id").value) {
+        kelasInput.value = t.kelas.split(",")[0].trim();
+    }
 }
 
 function openAddJadualModal() {
@@ -2165,6 +2170,7 @@ function openAddJadualModal() {
     document.getElementById("jadual-id").value = "";
     populateGuruDropdown("jadual-guru-id");
     populateSubjectSelect("jadual-mp", "Bahasa Melayu", false);
+    document.getElementById("jadual-kelas").value = "";
     autoFillGuruSubject();
     document.getElementById("jadual-tahun").value = appState.filters.tahun === "Semua" ? "2026" : appState.filters.tahun;
     document.getElementById("jadual-sesi").value = appState.filters.sesi === "Semua" ? "Pencerapan Kedua" : appState.filters.sesi;
@@ -2203,7 +2209,7 @@ function saveJadual(e) {
         tahun: document.getElementById("jadual-tahun").value,
         sesi: document.getElementById("jadual-sesi").value,
         mp: normalizeSubjectName(document.getElementById("jadual-mp").value),
-        kelas: document.getElementById("jadual-kelas").value,
+        kelas: document.getElementById("jadual-kelas").value.trim(),
         tarikh: document.getElementById("jadual-tarikh").value,
         masa: document.getElementById("jadual-masa").value,
         tajuk: document.getElementById("jadual-tajuk").value.trim(),
